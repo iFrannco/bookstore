@@ -1,0 +1,62 @@
+---
+import type { Ficha } from './obtener.ts';
+import Portada from '../portadas/Portada.astro';
+import PrecioStock from '../PrecioStock.astro';
+
+interface Props { libro: Ficha }
+const { libro } = Astro.props;
+const datos = [
+  ['Editorial', libro.editorial],
+  ['Encuadernación', libro.encuadernacion],
+  ['Idioma', libro.idioma],
+  ['Año de publicación', libro.anio],
+  ['Páginas', libro.paginas],
+  ['Peso', libro.peso ? `${libro.peso} g` : null],
+  ['ISBN', libro.isbn],
+  ['Categorías', libro.categorias.join(', ')],
+  ['ID de edición', libro.id],
+].filter(([, valor]) => valor);
+---
+<article>
+  <Portada libro={libro} />
+  <div>
+    <h1>{libro.titulo}</h1>
+    {libro.subtitulo && <p class="subtitulo">{libro.subtitulo}</p>}
+    <p class="autor">{libro.autor}</p>
+    <div class="precio"><PrecioStock libro={libro} /></div>
+    {libro.sinopsis && (
+      <section>
+        <h2>Sinopsis</h2>
+        <p>{libro.sinopsis}</p>
+      </section>
+    )}
+    <section>
+      <h2>Datos de la edición</h2>
+      <dl>
+        {datos.map(([nombre, valor]) => <div><dt>{nombre}</dt><dd>{valor}</dd></div>)}
+      </dl>
+    </section>
+  </div>
+</article>
+<style>
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    align-items: start;
+    gap: 7%;
+    margin-top: 2rem;
+    --ancho-portada: min(58%, 19rem);
+    --precio: 1.6rem;
+  }
+  .autor { font-size: 1.22rem; line-height: 1.5; margin-top: .75rem; color: var(--secundario); }
+  .subtitulo { font: 1.55rem/1.25 var(--serif); margin-top: .55rem; }
+  .precio { padding-block: 1rem; margin-top: 1.5rem; border-block: 1px solid var(--linea); }
+  section { margin-top: 1.8rem; }
+  section p { white-space: pre-line; line-height: 1.7; }
+  h2 { margin-bottom: .7rem; }
+  dl div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--linea); }
+  dt { color: var(--secundario); overflow-wrap: anywhere; }
+  @media (max-width: 48rem) {
+    article { grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 1.5rem; --ancho-portada: min(56%, 14rem); }
+  }
+</style>

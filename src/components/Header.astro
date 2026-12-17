@@ -1,0 +1,34 @@
+---
+const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
+const enlaces = [['/', 'Catálogo'], ['/acerca-de', 'Acerca de'], ['/contacto', 'Contacto']];
+---
+<header>
+  <div class="contenedor cabecera">
+    <a class="marca" href="/" aria-label="Librería, inicio">
+      <img src="/libro.svg" alt="" width="43" height="36" />
+      Librería
+    </a>
+    <nav aria-label="Principal">
+      {enlaces.map(([href, nombre]) => (
+        <a href={href} aria-current={ruta === href ? 'page' : href === '/' && ruta.startsWith('/libros/') ? 'location' : undefined}>
+          {nombre}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+<style>
+  header { border-bottom: 1px solid var(--linea); }
+  .cabecera, .marca, nav { display: flex; align-items: center; }
+  .cabecera { justify-content: space-between; min-height: 5.5rem; gap: 1rem; }
+  .marca { gap: .62rem; font: 650 2rem/1 var(--serif); letter-spacing: -.055em; color: var(--verde); }
+  nav { gap: clamp(1.4rem, 3vw, 2.6rem); font-size: .97rem; font-weight: 500; }
+  nav a { padding-block: .42rem; border-bottom: 2px solid transparent; }
+  nav a[aria-current], nav a:hover { color: var(--verde); border-color: currentColor; }
+  @media (max-width: 37rem) {
+    .cabecera { flex-wrap: wrap; justify-content: center; flex-direction: column; gap: .7rem; padding-block: 1.1rem .75rem; }
+    .marca { font-size: 1.85rem; }
+    .marca img { width: 2.35rem; height: auto; }
+    nav { font-size: .94rem; gap: 1.65rem; }
+  }
+</style>

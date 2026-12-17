@@ -1,0 +1,234 @@
+{
+  "autores": [
+    {
+      "id": 1,
+      "nombre": "Anne",
+      "apellido": "Brontë"
+    },
+    {
+      "id": 2,
+      "nombre": "Horacio",
+      "apellido": "Quiroga"
+    },
+    {
+      "id": 3,
+      "nombre": "Emily",
+      "apellido": "Brontë"
+    },
+    {
+      "id": 4,
+      "nombre": "Narela",
+      "apellido": null
+    },
+    {
+      "id": 5,
+      "nombre": "Charlotte",
+      "apellido": "Brontë"
+    }
+  ],
+  "editoriales": [
+    {
+      "id": 1,
+      "nombre": "Alba Editorial"
+    },
+    {
+      "id": 2,
+      "nombre": "Emecé"
+    }
+  ],
+  "idiomas": [
+    {
+      "id": 1,
+      "nombre": "Español"
+    }
+  ],
+  "encuadernaciones": [
+    {
+      "id": 1,
+      "nombre": "Rústica"
+    },
+    {
+      "id": 2,
+      "nombre": "Rústica sin solapas"
+    },
+    {
+      "id": 3,
+      "nombre": "Tapa dura con sobrecubierta"
+    }
+  ],
+  "categorias": [
+    {
+      "id": 1,
+      "nombre": "Clásicos"
+    },
+    {
+      "id": 2,
+      "nombre": "Cuentos"
+    },
+    {
+      "id": 3,
+      "nombre": "Novela gótica"
+    }
+  ],
+  "obras": [
+    {
+      "id": 1,
+      "autor_id": 1,
+      "titulo": "Agnes Grey"
+    },
+    {
+      "id": 2,
+      "autor_id": 2,
+      "titulo": "Cuentos de la selva"
+    },
+    {
+      "id": 3,
+      "autor_id": 3,
+      "titulo": "Cumbres borrascosas"
+    },
+    {
+      "id": 4,
+      "autor_id": 4,
+      "titulo": "El herbario de la lluvia"
+    },
+    {
+      "id": 5,
+      "autor_id": 5,
+      "titulo": "Jane Eyre"
+    }
+  ],
+  "obra_categoria": [
+    {
+      "obra_id": 1,
+      "categoria_id": 1
+    },
+    {
+      "obra_id": 2,
+      "categoria_id": 1
+    },
+    {
+      "obra_id": 2,
+      "categoria_id": 2
+    },
+    {
+      "obra_id": 3,
+      "categoria_id": 1
+    },
+    {
+      "obra_id": 3,
+      "categoria_id": 3
+    },
+    {
+      "obra_id": 5,
+      "categoria_id": 1
+    },
+    {
+      "obra_id": 5,
+      "categoria_id": 3
+    }
+  ],
+  "ediciones": [
+    {
+      "id": 1,
+      "obra_id": 1,
+      "titulo_alternativo": null,
+      "subtitulo": null,
+      "isbn13": "9788490658130",
+      "editorial_id": 1,
+      "idioma_id": 1,
+      "anio_publicacion": null,
+      "cantidad_paginas": 264,
+      "encuadernacion_id": 1,
+      "sinopsis": "Una joven empieza a trabajar como institutriz y descubre cuánto depende su lugar en la casa de la familia que la contrata.",
+      "peso_gramos": null,
+      "portada": null,
+      "precio": 28000,
+      "stock": 4
+    },
+    {
+      "id": 2,
+      "obra_id": 2,
+      "titulo_alternativo": null,
+      "subtitulo": null,
+      "isbn13": "9789500432504",
+      "editorial_id": 2,
+      "idioma_id": 1,
+      "anio_publicacion": null,
+      "cantidad_paginas": 128,
+      "encuadernacion_id": 2,
+      "sinopsis": "Una tortuga emprende un viaje y unos flamencos buscan cómo vestirse para un baile. En estos cuentos, la selva se cuenta desde la mirada de sus animales.",
+      "peso_gramos": null,
+      "portada": null,
+      "precio": 15500,
+      "stock": 3
+    },
+    {
+      "id": 3,
+      "obra_id": 3,
+      "titulo_alternativo": null,
+      "subtitulo": null,
+      "isbn13": "9788490654545",
+      "editorial_id": 1,
+      "idioma_id": 1,
+      "anio_publicacion": null,
+      "cantidad_paginas": 528,
+      "encuadernacion_id": 3,
+      "sinopsis": "Un recién llegado a los páramos de Yorkshire quiere entender la historia que une a los habitantes de dos casas vecinas.",
+      "peso_gramos": null,
+      "portada": null,
+      "precio": 42500,
+      "stock": 0
+    },
+    {
+      "id": 4,
+      "obra_id": 4,
+      "titulo_alternativo": "Herbario de lluvia",
+      "subtitulo": "Apuntes del litoral",
+      "isbn13": null,
+      "editorial_id": null,
+      "idioma_id": 1,
+      "anio_publicacion": 2025,
+      "cantidad_paginas": 96,
+      "encuadernacion_id": null,
+      "sinopsis": null,
+      "peso_gramos": 180,
+      "portada": null,
+      "precio": null,
+      "stock": 1
+    },
+    {
+      "id": 5,
+      "obra_id": 5,
+      "titulo_alternativo": null,
+      "subtitulo": null,
+      "isbn13": "9788490651933",
+      "editorial_id": 1,
+      "idioma_id": 1,
+      "anio_publicacion": null,
+      "cantidad_paginas": 694,
+      "encuadernacion_id": 1,
+      "sinopsis": "Jane cuenta su infancia y el camino que la lleva a trabajar como institutriz en Thornfield, una mansión en la que pronto empieza a hacerse preguntas.",
+      "peso_gramos": null,
+      "portada": null,
+      "precio": 35000,
+      "stock": 8
+    },
+    {
+      "id": 6,
+      "obra_id": 5,
+      "titulo_alternativo": null,
+      "subtitulo": null,
+      "isbn13": "9788489846869",
+      "editorial_id": 1,
+      "idioma_id": 1,
+      "anio_publicacion": null,
+      "cantidad_paginas": 696,
+      "encuadernacion_id": 3,
+      "sinopsis": "Jane cuenta su infancia y el camino que la lleva a trabajar como institutriz en Thornfield, una mansión en la que pronto empieza a hacerse preguntas.",
+      "peso_gramos": null,
+      "portada": null,
+      "precio": 49000,
+      "stock": 0
+    }
+  ]
+}

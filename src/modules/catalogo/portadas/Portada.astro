@@ -1,0 +1,83 @@
+---
+import type { Libro } from './portadas.ts';
+import Grabado from './Grabado.astro';
+
+interface Props { libro: Libro }
+const { libro } = Astro.props;
+const colores = ['#1d5145', '#a34129', '#2d4661', '#53633e', '#752f3b'];
+const motivo = (libro.obraId - 1) % colores.length;
+const largo = libro.titulo.length;
+---
+<div class="escena" aria-hidden="true">
+  <div class="volumen">
+    {libro.imagen ? (
+      <img src={libro.imagen} alt="" />
+    ) : (
+      <div class="cubierta" style={{ '--tela': colores[motivo] }}>
+        <div class="marco">
+          <span class:list={['titulo', { mediano: largo > 12, largo: largo > 23, extenso: largo > 42 }]}>
+            {libro.titulo}
+          </span>
+          {libro.subtitulo && <span class="subtitulo">{libro.subtitulo}</span>}
+          <Grabado motivo={motivo} />
+          <span class="autor">{libro.autor}</span>
+        </div>
+      </div>
+    )}
+  </div>
+</div>
+<style>
+  .escena {
+    background: linear-gradient(120deg, #f2f0eb, #edeae4);
+    display: grid;
+    place-items: center;
+    border-radius: .32rem;
+    padding-block: 9%;
+  }
+  .volumen {
+    width: var(--ancho-portada, min(49%, 12rem));
+    container-type: inline-size;
+    transition: transform .22s ease;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(a:hover) .volumen, :global(a:focus-visible) .volumen { transform: translateY(-.25rem); }
+  }
+  img, .cubierta {
+    width: 100%;
+    border-radius: 2.2cqw 1.2cqw 1.2cqw 2.2cqw;
+    box-shadow: 0 .7cqw .7cqw #21170f38, 1.4cqw 3cqw 4cqw -1.5cqw #291d0f45, 3cqw 6cqw 9cqw -3cqw #32221330;
+  }
+  img { display: block; height: 145cqw; object-fit: cover; }
+  .cubierta {
+    position: relative;
+    --oro: #eed29a;
+    background: var(--tela);
+    color: #fff3d4;
+    padding: 6.6cqw 5.6cqw 6.6cqw 9cqw;
+    font: 500 14cqw/1.05 var(--serif);
+    box-shadow: inset 0 0 1cqw #15100955, inset 0 .6cqw .45cqw #fff2,
+      0 .7cqw .7cqw #21170f38, 1.4cqw 3cqw 4cqw -1.5cqw #291d0f45, 3cqw 6cqw 9cqw -3cqw #32221330;
+  }
+  .cubierta::before, .cubierta::after { position: absolute; content: ''; inset: 0; border-radius: inherit; }
+  .cubierta::before { background: url(/tela.svg); mix-blend-mode: soft-light; opacity: .65; }
+  .cubierta::after {
+    background: linear-gradient(90deg, #0003, #fff2 1.8%, #0001 4%, #0004 5%, #fff1 6%, transparent 8%, #fff0 97%, #0002);
+  }
+  .marco {
+    min-height: 131.8cqw;
+    box-shadow: inset 0 0 0 .45cqw var(--oro), inset 0 0 0 1.65cqw var(--tela), inset 0 0 0 1.92cqw var(--oro);
+    padding: 11cqw 5.2cqw 9cqw;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .titulo { letter-spacing: -.04em; }
+  .mediano { font-size: 12.65cqw; }
+  .largo { font-size: 10.5cqw; }
+  .extenso { font-size: max(.9rem, 8cqw); }
+  .subtitulo { margin-top: 3.3cqw; font-size: max(.8rem, 7.4cqw); }
+  .autor { font-size: max(.77rem, 7.6cqw); line-height: 1.17; letter-spacing: .028em; }
+</style>

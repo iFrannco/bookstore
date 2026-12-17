@@ -1,0 +1,28 @@
+---
+import type { Libro } from '../portadas/portadas.ts';
+import Portada from '../portadas/Portada.astro';
+import PrecioStock from '../PrecioStock.astro';
+
+interface Props { libro: Libro }
+const { libro } = Astro.props;
+const edicion = [libro.editorial, libro.encuadernacion].filter(Boolean).join(' · ');
+---
+<article>
+  <a href={libro.url}>
+    <Portada libro={libro} />
+    <h2>{libro.titulo}</h2>
+    {libro.subtitulo && <p class="subtitulo">{libro.subtitulo}</p>}
+    <p class="autor">{libro.autor}</p>
+    {edicion && <p class="edicion">{edicion}</p>}
+    <div class="precio"><PrecioStock libro={libro} /></div>
+  </a>
+</article>
+<style>
+  a { display: flex; flex-direction: column; height: 100%; }
+  h2 { margin: 1.1rem 0 .31rem; }
+  a:hover h2, a:focus-visible h2 { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+  .subtitulo { margin-bottom: .35rem; font: 1.06rem/1.3 var(--serif); }
+  .autor { font-size: 1rem; }
+  .edicion { font-size: .895rem; color: var(--secundario); margin-top: .2rem; }
+  .precio { margin-top: auto; padding-top: .8rem; }
+</style>

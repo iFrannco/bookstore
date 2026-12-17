@@ -1,0 +1,17 @@
+---
+import type { Libro } from './portadas/portadas.ts';
+interface Props { libro: Libro }
+const { libro } = Astro.props;
+---
+<div class="oferta">
+  <strong>{libro.precio}</strong>
+  <span class:list={{ agotado: !libro.disponible }}>{libro.disponible ? 'Disponible' : 'Sin stock'}</span>
+</div>
+<style>
+  .oferta { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; }
+  strong { font-size: var(--precio, 1.16rem); font-weight: 670; letter-spacing: -.025em; }
+  span { display: flex; align-items: center; gap: .45rem; color: #276049; font-size: .89rem; font-weight: 550; }
+  span::before { content: ''; width: .43rem; height: .43rem; border-radius: 50%; background: #37765b; }
+  .agotado { color: #914830; }
+  .agotado::before { background: #b36245; }
+</style>

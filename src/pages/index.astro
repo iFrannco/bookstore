@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { listarLibros } from '../modules/catalogo/listar-libros/listar.ts';
+import { catalogoPostgres } from '../modules/catalogo/listar-libros/postgres.ts';
+import { portadasLocales } from '../modules/catalogo/portadas/local.ts';
+import Tarjeta from '../modules/catalogo/listar-libros/Tarjeta.astro';
+
+const libros = await listarLibros(catalogoPostgres, portadasLocales).catch(error => {
+  console.error('No se pudo leer el catálogo', error);
+  Astro.response.status = 503;
+  return null;
+});
+---
+<BaseLayout titulo="Catálogo">
+  <div class="titulo">
+    <h1>Catálogo</h1>
+    {libros && libros.length > 0 && <p>{libros.length} {libros.length === 1 ? 'edición' : 'ediciones'}</p>}
+  </div>
+  {!libros ? (
+    <p class="aviso">No pudimos cargar el catálogo. Volvé a intentarlo en unos minutos.</p>
+  ) : libros.length === 0 ? (
+    <p class="aviso">Todavía no hay libros en el catálogo.</p>
+  ) : (
+    <div class="catalogo">
+      {libros.map(libro => <Tarjeta libro={libro} />)}
+    </div>
+  )}
+</BaseLayout>
+<style>
+  .titulo { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.9rem; }
+  .titulo p { font-size: .96rem; color: var(--secundario); }
+  .catalogo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.85rem clamp(1.5rem, 2.35vw, 2.1rem); }
+  @media (max-width: 62rem) { .catalogo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 40rem) {
+    .titulo { margin-bottom: 1.45rem; }
+    .catalogo { grid-template-columns: minmax(0, 1fr); row-gap: 2.3rem; }
+  }
+</style>

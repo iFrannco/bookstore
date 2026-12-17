@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import FichaLibro from '../../../modules/catalogo/obtener-libro/FichaLibro.astro';
+import { obtenerLibro } from '../../../modules/catalogo/obtener-libro/obtener.ts';
+import { fichasPostgres } from '../../../modules/catalogo/obtener-libro/postgres.ts';
+import { portadasLocales } from '../../../modules/catalogo/portadas/local.ts';
+
+const { id } = Astro.params;
+const libro = await obtenerLibro(id ?? '', fichasPostgres, portadasLocales).catch(error => {
+  console.error('No se pudo leer la edición', error);
+  Astro.response.status = 503;
+  return null;
+});
+if (libro && Astro.url.pathname !== libro.url) {
+  return Astro.redirect(libro.url, 302);
+}
+const fallo = Astro.response.status === 503;
+if (!libro && !fallo) Astro.response.status = 404;
+const titulo = libro?.titulo ?? (fallo ? 'Ficha no disponible' : 'Edición no encontrada');
+---
+<BaseLayout titulo={titulo}>
+  <a class="enlace" href="/">Volver al catálogo</a>
+  {libro ? <FichaLibro libro={libro} /> : (
+    <div class="texto">
+      <h1>{titulo}</h1>
+      <p>{fallo ? 'No pudimos cargar esta ficha. Volvé a intentarlo en unos minutos.' : 'Esta edición no se encuentra en el catálogo.'}</p>
+    </div>
+  )}
+</BaseLayout>
